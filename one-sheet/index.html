@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Creative Commerce — One-Sheet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --tinta:#181410;        /* warm espresso ground */
+    --tinta-2:#211b15;      /* raised surface on dark */
+    --hueso:#F4EEE3;        /* warm ivory */
+    --hueso-soft:#E9E1D2;
+    --brasa:#FF5230;        /* live-coral: live dot + primary CTA only */
+    --oro:#D9A441;          /* amber: the money / GMV story */
+    --selva:#244E3B;        /* deep green: trust / credibility */
+    --niebla:#8A8174;       /* warm muted gray */
+    --linea:rgba(244,238,227,.14);
+    --display:"Bricolage Grotesque",system-ui,sans-serif;
+    --body:"Inter",system-ui,sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--tinta);
+    color:var(--hueso);
+    font-family:var(--body);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:980px;margin:0 auto;padding:0 28px}
+
+  /* ---------- broadcast bar ---------- */
+  .bar{
+    border-bottom:1px solid var(--linea);
+    position:sticky;top:0;z-index:20;
+    background:rgba(24,20,16,.86);
+    backdrop-filter:blur(10px);
+  }
+  .bar-in{display:flex;align-items:center;gap:18px;height:56px}
+  .live{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;letter-spacing:.18em;font-weight:700;color:var(--hueso)}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--brasa);box-shadow:0 0 0 0 rgba(255,82,48,.7);animation:pulse 2s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,82,48,.6)}70%{box-shadow:0 0 0 9px rgba(255,82,48,0)}100%{box-shadow:0 0 0 0 rgba(255,82,48,0)}}
+  .mark{font-family:var(--display);font-weight:800;font-size:16px;letter-spacing:-.01em;margin-right:auto}
+  .mark span{color:var(--oro)}
+  .bar-meta{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--niebla)}
+  @media(max-width:640px){.bar-meta{display:none}}
+
+  /* ---------- hero ---------- */
+  .hero{padding:64px 0 52px}
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.2em;color:var(--oro);text-transform:uppercase;margin-bottom:22px}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}
+  @media(max-width:820px){.hero-grid{grid-template-columns:1fr;gap:40px}}
+  h1{
+    font-family:var(--display);font-weight:800;
+    font-size:clamp(34px,5.4vw,56px);line-height:1.02;letter-spacing:-.025em;
+  }
+  h1 em{font-style:normal;color:var(--oro)}
+  .lede{margin-top:22px;font-size:clamp(16px,1.9vw,19px);color:var(--hueso-soft);max-width:46ch}
+  .lede b{color:var(--hueso);font-weight:600}
+
+  /* live preview card — the signature element */
+  .screen{
+    background:var(--tinta-2);
+    border:1px solid var(--linea);
+    border-radius:18px;
+    padding:14px;
+    box-shadow:0 30px 60px -30px rgba(0,0,0,.7);
+    position:relative;
+  }
+  .screen-top{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+  .screen-live{display:flex;align-items:center;gap:7px;background:var(--brasa);color:#fff;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.12em;padding:4px 9px;border-radius:6px}
+  .screen-live .d{width:6px;height:6px;border-radius:50%;background:#fff}
+  .screen-viewers{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--niebla)}
+  .stage{
+    height:188px;border-radius:12px;position:relative;overflow:hidden;
+    background:
+      radial-gradient(120% 90% at 30% 0%, rgba(217,164,65,.22), transparent 55%),
+      linear-gradient(160deg,#2b2118,#15110d);
+  }
+  .host{
+    position:absolute;left:50%;bottom:-10px;transform:translateX(-50%);
+    width:120px;height:150px;border-radius:60px 60px 0 0;
+    background:linear-gradient(180deg, rgba(244,238,227,.18), rgba(244,238,227,.04));
+    border:1px solid rgba(244,238,227,.12);border-bottom:none;
+  }
+  .host::after{content:"";position:absolute;top:26px;left:50%;transform:translateX(-50%);width:46px;height:46px;border-radius:50%;background:rgba(244,238,227,.22)}
+  .pill{
+    position:absolute;left:14px;bottom:14px;display:flex;align-items:center;gap:9px;
+    background:rgba(20,16,12,.78);border:1px solid var(--linea);
+    border-radius:10px;padding:8px 11px;backdrop-filter:blur(6px);
+  }
+  .pill .sw{width:30px;height:30px;border-radius:7px;background:linear-gradient(135deg,var(--oro),#b8842f)}
+  .pill .pt{font-size:11px;line-height:1.25}
+  .pill .pt b{display:block;font-weight:600}
+  .pill .pt span{color:var(--niebla);font-family:var(--mono);font-size:10px}
+  .cart{position:absolute;right:14px;top:14px;background:var(--hueso);color:var(--tinta);font-family:var(--mono);font-weight:700;font-size:11px;padding:6px 10px;border-radius:8px}
+  .screen-foot{display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding:0 4px}
+  .gmv{font-family:var(--mono);font-size:12px;color:var(--niebla)}
+  .gmv b{color:var(--oro);font-size:15px}
+  .comment{font-family:var(--mono);font-size:10.5px;color:var(--niebla);max-width:54%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+  /* ---------- contrast strip ---------- */
+  .contrast{border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);padding:40px 0}
+  .contrast-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+  @media(max-width:640px){.contrast-grid{grid-template-columns:1fr;gap:20px}}
+  .col-label{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:12px;color:var(--niebla)}
+  .col-them p{color:var(--niebla);font-size:15px}
+  .col-us .col-label{color:var(--brasa)}
+  .col-us p{font-size:clamp(17px,2.2vw,21px);font-family:var(--display);font-weight:600;line-height:1.25;letter-spacing:-.01em}
+  .col-us p b{color:var(--oro);font-weight:600}
+
+  /* ---------- stats ---------- */
+  .stats{padding:34px 0}
+  .stats-row{display:flex;flex-wrap:wrap;gap:0;border:1px solid var(--linea);border-radius:14px;overflow:hidden}
+  .stat{flex:1 1 160px;padding:20px 18px;border-right:1px solid var(--linea)}
+  .stat:last-child{border-right:none}
+  @media(max-width:640px){.stat{flex:1 1 50%;border-bottom:1px solid var(--linea)}}
+  .stat .n{font-family:var(--display);font-weight:800;font-size:26px;letter-spacing:-.02em;color:var(--hueso)}
+  .stat .l{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--niebla);margin-top:6px;text-transform:uppercase;line-height:1.4}
+
+  /* ---------- section heads ---------- */
+  .sec{padding:56px 0}
+  .sec-head{margin-bottom:30px}
+  .sec-eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--oro);margin-bottom:12px}
+  .sec-title{font-family:var(--display);font-weight:800;font-size:clamp(26px,3.4vw,36px);letter-spacing:-.02em;line-height:1.06}
+
+  /* services */
+  .svc{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:640px){.svc{grid-template-columns:1fr}}
+  .card{background:var(--tinta-2);border:1px solid var(--linea);border-radius:14px;padding:22px}
+  .card .num{font-family:var(--mono);font-size:11px;color:var(--brasa);letter-spacing:.1em}
+  .card h3{font-family:var(--display);font-weight:600;font-size:19px;margin:10px 0 8px;letter-spacing:-.01em}
+  .card p{font-size:14.5px;color:var(--hueso-soft)}
+  .card.wide{grid-column:1 / -1;border-color:rgba(217,164,65,.4);background:linear-gradient(120deg, rgba(36,78,59,.4), var(--tinta-2))}
+  .card.wide h3{color:var(--oro)}
+  .tag{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--oro);border:1px solid rgba(217,164,65,.4);border-radius:999px;padding:3px 9px;margin-bottom:10px}
+
+  /* market */
+  .market{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+  @media(max-width:820px){.market{grid-template-columns:1fr;gap:28px}}
+  .mkt-stats{display:flex;flex-direction:column;gap:18px}
+  .mkt{display:flex;align-items:baseline;gap:14px;border-bottom:1px solid var(--linea);padding-bottom:16px}
+  .mkt .big{font-family:var(--display);font-weight:800;font-size:clamp(30px,4vw,42px);color:var(--oro);letter-spacing:-.02em;line-height:1}
+  .mkt .desc{font-size:14px;color:var(--hueso-soft)}
+  .ruta{background:var(--selva);border-radius:16px;padding:26px}
+  .ruta .tag{color:#bfe3cf;border-color:rgba(191,227,207,.4)}
+  .ruta h3{font-family:var(--display);font-weight:700;font-size:22px;letter-spacing:-.01em;margin-bottom:10px}
+  .ruta p{font-size:15px;color:#dcebe2}
+  .ruta ul{list-style:none;margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+  .ruta li{font-family:var(--mono);font-size:11px;letter-spacing:.04em;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:6px 10px}
+
+  /* risk + cta */
+  .risk{border-top:1px solid var(--linea);padding:40px 0;text-align:center}
+  .risk p{font-family:var(--display);font-weight:600;font-size:clamp(18px,2.6vw,26px);letter-spacing:-.015em;max-width:30ch;margin:0 auto;line-height:1.25}
+  .risk b{color:var(--oro);font-weight:600}
+
+  .cta{background:var(--hueso);color:var(--tinta);border-radius:22px;padding:clamp(34px,5vw,52px);text-align:center;margin:8px 0 56px}
+  .cta h2{font-family:var(--display);font-weight:800;font-size:clamp(28px,4vw,42px);letter-spacing:-.025em;line-height:1.04}
+  .cta p{margin-top:14px;color:#5a5042;font-size:16px}
+  .btn{display:inline-flex;align-items:center;gap:10px;margin-top:26px;background:var(--brasa);color:#fff;font-family:var(--display);font-weight:600;font-size:17px;text-decoration:none;padding:15px 28px;border-radius:12px;transition:transform .15s ease, box-shadow .15s ease}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px -12px rgba(255,82,48,.6)}
+  .btn:focus-visible{outline:3px solid var(--tinta);outline-offset:3px}
+  .contact{margin-top:24px;font-family:var(--mono);font-size:13px;color:#5a5042;letter-spacing:.03em}
+  .contact b{color:var(--tinta)}
+
+  footer{border-top:1px solid var(--linea);padding:28px 0 48px}
+  .foot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--niebla)}
+  .foot .mark2{font-family:var(--display);font-weight:800;color:var(--hueso);margin-right:auto;letter-spacing:-.01em}
+  .foot .mark2 span{color:var(--oro)}
+
+  @media (prefers-reduced-motion: reduce){
+    .dot{animation:none}
+    .btn{transition:none}
+    *{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+  <div class="bar">
+    <div class="wrap bar-in">
+      <span class="live"><span class="dot"></span>EN VIVO</span>
+      <span class="mark">Creative<span>Commerce</span></span>
+      <span class="bar-meta">MEDELLÍN → EE.UU. · TIKTOK SHOP</span>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">La casa de venta en vivo · mercado hispano de EE.UU.</div>
+      <div class="hero-grid">
+        <div>
+          <h1>Tu marca, vendiéndose <em>en vivo</em> en Estados Unidos.<br/>Tú solo envías el producto.</h1>
+          <p class="lede">62 millones de hispanohablantes. <b>$2.7 billones</b> de poder de compra. Y casi nadie vendiéndoles en vivo, en español, bien hecho. <b>Nosotros sí</b> — desde nuestro estudio en Medellín, con hosts nativos al aire 12 a 16 horas al día.</p>
+        </div>
+
+        <!-- signature: live preview screen -->
+        <div class="screen" aria-hidden="true">
+          <div class="screen-top">
+            <span class="screen-live"><span class="d"></span>EN VIVO</span>
+            <span class="screen-viewers" id="viewers">2,418 viendo</span>
+          </div>
+          <div class="stage">
+            <span class="cart">🛒 47</span>
+            <div class="host"></div>
+            <div class="pill">
+              <span class="sw"></span>
+              <span class="pt"><b>Serum Vitamina C</b><span>−40% · solo hoy</span></span>
+            </div>
+          </div>
+          <div class="screen-foot">
+            <span class="comment" id="comment">camila_mtz: ¿hacen envío a Texas? 🔥</span>
+            <span class="gmv">GMV hoy <b id="gmv">$8,940</b></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTRAST -->
+  <section class="contrast">
+    <div class="wrap contrast-grid">
+      <div class="col-them">
+        <div class="col-label">Lo que hace una agencia</div>
+        <p>Te arman la estrategia, te montan la tienda, te corren los ads… y te dejan la cámara a ti. El contenido y las ventas en vivo quedan de tu lado.</p>
+      </div>
+      <div class="col-us">
+        <div class="col-label">Lo que hacemos nosotros</div>
+        <p>Encendemos la cámara. <b>20 sets, hosts en español, en vivo todo el día.</b> Producimos el contenido, corremos las transmisiones y cerramos las ventas — operación lista.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats">
+    <div class="wrap">
+      <div class="stats-row">
+        <div class="stat"><div class="n">20</div><div class="l">Sets de transmisión</div></div>
+        <div class="stat"><div class="n">12–16h</div><div class="l">En vivo al día</div></div>
+        <div class="stat"><div class="n">~100</div><div class="l">Videos UGC / día</div></div>
+        <div class="stat"><div class="n">100%</div><div class="l">Hosts nativos en español</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-eyebrow">Qué operamos por ti</div>
+        <h2 class="sec-title">Un motor de ventas completo, no una lista de tareas.</h2>
+      </div>
+      <div class="svc">
+        <div class="card">
+          <div class="num">01</div>
+          <h3>Venta en vivo</h3>
+          <p>Hosts dedicados transmitiendo desde el estudio. Guion, producción y cierre de ventas en cada sesión — en el idioma de tu comprador.</p>
+        </div>
+        <div class="card">
+          <div class="num">02</div>
+          <h3>Contenido & UGC a escala</h3>
+          <p>Hasta ~100 videos al día en múltiples sets. Tu catálogo siempre con material fresco para alimentar el algoritmo.</p>
+        </div>
+        <div class="card">
+          <div class="num">03</div>
+          <h3>Gestión & salud de la tienda</h3>
+          <p>Listings, órdenes, soporte y disputas, apelaciones y cumplimiento de políticas. Mantenemos tu Shop Score arriba para que nunca te frenen.</p>
+        </div>
+        <div class="card">
+          <div class="num">04</div>
+          <h3>Red de afiliados & creadores</h3>
+          <p>Reclutamos, activamos y gestionamos afiliados que venden tu producto a comisión. Más bocas vendiendo por ti, sin costo fijo.</p>
+        </div>
+        <div class="card wide">
+          <span class="tag">RUTA USA · entrada a EE.UU.</span>
+          <h3>¿Sin LLC, EIN o cuenta bancaria gringa? Lo montamos por ti.</h3>
+          <p>El muro que frena a las marcas colombianas en TikTok Shop EE.UU. — entidad legal, EIN, dirección comercial, banco — lo resolvemos completo. Y desde el día uno, vendemos por ti.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARKET + RUTA -->
+  <section class="sec" style="padding-top:0">
+    <div class="wrap market">
+      <div class="mkt-stats">
+        <div class="mkt"><span class="big">62M</span><span class="desc">hispanohablantes en EE.UU. comprando en su idioma.</span></div>
+        <div class="mkt"><span class="big">$2.7T</span><span class="desc">de poder de compra hispano, creciendo cada año.</span></div>
+        <div class="mkt" style="border-bottom:none"><span class="big">~70%</span><span class="desc">menos costo por clic en anuncios en español vs. inglés.</span></div>
+      </div>
+      <div class="ruta">
+        <span class="tag">Por qué ahora</span>
+        <h3>El mercado más grande con la menor competencia en vivo.</h3>
+        <p>Las marcas pelean por el comprador anglo y pagan de más. El comprador hispano está ahí, listo, y casi nadie le vende en vivo en su idioma. Esa ventana es tuya — si llegas primero.</p>
+        <ul>
+          <li>Español nativo</li>
+          <li>CPC más bajo</li>
+          <li>Live = más GMV</li>
+          <li>Poca competencia</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- RISK REVERSAL -->
+  <section class="risk">
+    <div class="wrap">
+      <p>Arrancamos con un <b>piloto</b> y un modelo de punto de equilibrio claro. Cobramos retainer <b>+ % de GMV</b>: ganamos cuando tú ganas.</p>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="wrap">
+    <div class="cta">
+      <h2>Pongamos tu marca al aire en EE.UU.</h2>
+      <p>Una llamada de 20 minutos para ver si encajamos y diseñar tu primer mes en vivo.</p>
+      <a class="btn" href="mailto:felipe@comerciocreativo.com?subject=Quiero%20vender%20en%20vivo%20en%20EE.UU.">Agenda tu llamada →</a>
+      <div class="contact"><b>Felipe Orta</b> · felipe@comerciocreativo.com · comerciocreativo.com</div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap foot">
+      <span class="mark2">Creative<span>Commerce</span></span>
+      <span>Laureles-Estadio, Medellín</span>
+      <span>·</span>
+      <span>Documento confidencial</span>
+    </div>
+  </footer>
+
+<script>
+  (function(){
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var gmv = 8940, viewers = 2418;
+    var comments = [
+      'camila_mtz: ¿hacen envío a Texas? 🔥',
+      'la_naty: me llevo 2 😍',
+      'rosa.g: ¿y para piel grasa sirve?',
+      'andrea_99: acabo de comprar! ✅',
+      'sofi.live: el código sigue activo?'
+    ];
+    var ci = 0;
+    setInterval(function(){
+      gmv += Math.floor(Math.random()*120)+20;
+      viewers += Math.floor(Math.random()*30)-12;
+      if(viewers<1800) viewers=1800;
+      document.getElementById('gmv').textContent = '$'+gmv.toLocaleString('en-US');
+      document.getElementById('viewers').textContent = viewers.toLocaleString('en-US')+' viendo';
+    },2200);
+    setInterval(function(){
+      ci=(ci+1)%comments.length;
+      document.getElementById('comment').textContent = comments[ci];
+    },3400);
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Creative Commerce — Planes & Servicios</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --tinta:#181410;--tinta-2:#211b15;--hueso:#F4EEE3;--hueso-soft:#E9E1D2;
+    --brasa:#FF5230;--oro:#D9A441;--selva:#244E3B;--niebla:#8A8174;
+    --linea:rgba(244,238,227,.14);
+    --display:"Bricolage Grotesque",system-ui,sans-serif;
+    --body:"Inter",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--tinta);color:var(--hueso);font-family:var(--body);line-height:1.5;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 28px}
+
+  /* broadcast bar (consistent with one-sheet) */
+  .bar{border-bottom:1px solid var(--linea);position:sticky;top:0;z-index:20;background:rgba(24,20,16,.86);backdrop-filter:blur(10px)}
+  .bar-in{display:flex;align-items:center;gap:18px;height:56px}
+  .live{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;letter-spacing:.18em;font-weight:700}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--brasa);animation:pulse 2s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,82,48,.6)}70%{box-shadow:0 0 0 9px rgba(255,82,48,0)}100%{box-shadow:0 0 0 0 rgba(255,82,48,0)}}
+  .mark{font-family:var(--display);font-weight:800;font-size:16px;letter-spacing:-.01em;margin-right:auto}
+  .mark span{color:var(--oro)}
+  .bar-meta{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--niebla)}
+  @media(max-width:640px){.bar-meta{display:none}}
+
+  /* header */
+  .head{padding:60px 0 30px;text-align:center}
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.2em;color:var(--oro);text-transform:uppercase;margin-bottom:18px}
+  h1{font-family:var(--display);font-weight:800;font-size:clamp(32px,5vw,52px);line-height:1.02;letter-spacing:-.025em}
+  h1 em{font-style:normal;color:var(--oro)}
+  .sub{margin:20px auto 0;max-width:54ch;color:var(--hueso-soft);font-size:clamp(15px,1.8vw,18px)}
+
+  /* model strip */
+  .model{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin:34px 0 8px}
+  @media(max-width:720px){.model{grid-template-columns:1fr}}
+  .model .m{border:1px solid var(--linea);border-radius:12px;padding:18px 20px;background:var(--tinta-2)}
+  .model .m h4{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--oro);text-transform:uppercase;margin-bottom:8px}
+  .model .m p{font-size:14px;color:var(--hueso-soft)}
+
+  /* tiers */
+  .tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px;align-items:stretch}
+  @media(max-width:880px){.tiers{grid-template-columns:1fr;max-width:460px;margin-left:auto;margin-right:auto}}
+  .tier{border:1px solid var(--linea);border-radius:18px;padding:26px;background:var(--tinta-2);display:flex;flex-direction:column}
+  .tier.feat{border-color:var(--oro);background:linear-gradient(160deg,rgba(217,164,65,.12),var(--tinta-2));position:relative;box-shadow:0 30px 60px -34px rgba(217,164,65,.4)}
+  .badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--oro);color:var(--tinta);font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.1em;padding:5px 12px;border-radius:999px;white-space:nowrap}
+  .tier .tname{font-family:var(--display);font-weight:800;font-size:24px;letter-spacing:-.01em}
+  .tier .tfor{font-size:13px;color:var(--niebla);margin:6px 0 18px;min-height:34px}
+  .tier .price{font-family:var(--display);font-weight:800;font-size:38px;letter-spacing:-.02em;line-height:1}
+  .tier .price small{font-family:var(--mono);font-size:12px;font-weight:500;color:var(--niebla);letter-spacing:0}
+  .tier .gmvline{font-family:var(--mono);font-size:11px;color:var(--oro);margin-top:8px}
+  .tier ul{list-style:none;margin:20px 0 22px;display:flex;flex-direction:column;gap:11px}
+  .tier li{font-size:13.5px;color:var(--hueso-soft);padding-left:22px;position:relative;line-height:1.4}
+  .tier li::before{content:"";position:absolute;left:0;top:6px;width:11px;height:11px;border-radius:50%;background:rgba(217,164,65,.18);box-shadow:inset 0 0 0 2px var(--oro)}
+  .tier li b{color:var(--hueso);font-weight:600}
+  .tier .cta-t{margin-top:auto;text-align:center;text-decoration:none;font-family:var(--display);font-weight:600;font-size:15px;padding:13px;border-radius:11px;border:1px solid var(--linea);color:var(--hueso);transition:background .15s ease}
+  .tier .cta-t:hover{background:rgba(244,238,227,.07)}
+  .tier.feat .cta-t{background:var(--brasa);color:#fff;border-color:var(--brasa)}
+  .tier.feat .cta-t:hover{background:#ff6747}
+
+  .refnote{text-align:center;font-family:var(--mono);font-size:11px;color:var(--niebla);margin-top:18px;letter-spacing:.03em}
+
+  /* GMV scale */
+  .sec{padding:58px 0}
+  .sec-head{text-align:center;margin-bottom:30px}
+  .sec-eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--oro);margin-bottom:12px}
+  .sec-title{font-family:var(--display);font-weight:800;font-size:clamp(24px,3.2vw,34px);letter-spacing:-.02em;line-height:1.08}
+  .sec-note{color:var(--hueso-soft);max-width:50ch;margin:14px auto 0;font-size:15px}
+  .gmv-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  @media(max-width:680px){.gmv-row{grid-template-columns:1fr 1fr}}
+  .gmv-card{border:1px solid var(--linea);border-radius:14px;padding:22px 18px;text-align:center;background:var(--tinta-2)}
+  .gmv-card .pct{font-family:var(--display);font-weight:800;font-size:40px;color:var(--oro);letter-spacing:-.02em;line-height:1}
+  .gmv-card .rng{font-family:var(--mono);font-size:11px;color:var(--niebla);margin-top:10px;letter-spacing:.04em}
+  .aligned{text-align:center;font-family:var(--display);font-weight:600;font-size:clamp(16px,2.2vw,20px);margin-top:26px;color:var(--hueso-soft)}
+  .aligned b{color:var(--oro)}
+
+  /* onboarding door-opener */
+  .launch{border:1px solid rgba(36,78,59,.6);background:linear-gradient(120deg,var(--selva),#1b3b2d);border-radius:18px;padding:clamp(26px,4vw,40px);display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+  @media(max-width:760px){.launch{grid-template-columns:1fr;gap:22px}}
+  .launch .tag{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:#bfe3cf;border:1px solid rgba(191,227,207,.4);border-radius:999px;padding:4px 10px;margin-bottom:12px}
+  .launch h3{font-family:var(--display);font-weight:800;font-size:clamp(22px,3vw,30px);letter-spacing:-.02em;line-height:1.05}
+  .launch p{color:#dcebe2;font-size:15px;margin-top:12px}
+  .launch .lprice{font-family:var(--display);font-weight:800;font-size:44px;letter-spacing:-.02em;line-height:1}
+  .launch .lprice small{font-family:var(--mono);font-size:12px;font-weight:500;color:#bfe3cf;display:block;margin-top:6px;letter-spacing:.04em}
+  .launch ul{list-style:none;margin-top:16px;display:flex;flex-direction:column;gap:9px}
+  .launch li{font-size:13.5px;color:#eaf3ee;padding-left:20px;position:relative}
+  .launch li::before{content:"→";position:absolute;left:0;color:#bfe3cf;font-family:var(--mono)}
+
+  /* add-ons + included */
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  @media(max-width:760px){.two{grid-template-columns:1fr}}
+  .panel{border:1px solid var(--linea);border-radius:16px;padding:26px;background:var(--tinta-2)}
+  .panel h3{font-family:var(--display);font-weight:700;font-size:20px;letter-spacing:-.01em;margin-bottom:18px}
+  .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:11px 0;border-bottom:1px dashed var(--linea);font-size:14px}
+  .row:last-child{border-bottom:none}
+  .row span{color:var(--hueso-soft)}
+  .row .amt{font-family:var(--mono);font-size:12.5px;color:var(--oro);white-space:nowrap}
+  .inc li{list-style:none;font-size:14px;color:var(--hueso-soft);padding:9px 0 9px 24px;position:relative;border-bottom:1px dashed var(--linea)}
+  .inc li:last-child{border-bottom:none}
+  .inc li::before{content:"✓";position:absolute;left:0;color:var(--oro);font-weight:700}
+
+  /* terms */
+  .terms{border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);padding:30px 0;margin-top:8px}
+  .terms-grid{display:flex;flex-wrap:wrap;gap:24px;justify-content:center}
+  .term{font-family:var(--mono);font-size:12px;color:var(--niebla);letter-spacing:.03em}
+  .term b{color:var(--hueso)}
+
+  /* cta */
+  .cta{background:var(--hueso);color:var(--tinta);border-radius:22px;padding:clamp(34px,5vw,52px);text-align:center;margin:50px 0 56px}
+  .cta h2{font-family:var(--display);font-weight:800;font-size:clamp(26px,4vw,40px);letter-spacing:-.025em;line-height:1.04}
+  .cta p{margin-top:14px;color:#5a5042;font-size:16px}
+  .btn{display:inline-flex;align-items:center;gap:10px;margin-top:24px;background:var(--brasa);color:#fff;font-family:var(--display);font-weight:600;font-size:17px;text-decoration:none;padding:15px 28px;border-radius:12px;transition:transform .15s ease,box-shadow .15s ease}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px -12px rgba(255,82,48,.6)}
+  .btn:focus-visible{outline:3px solid var(--tinta);outline-offset:3px}
+  .contact{margin-top:22px;font-family:var(--mono);font-size:13px;color:#5a5042;letter-spacing:.03em}
+  .contact b{color:var(--tinta)}
+
+  footer{border-top:1px solid var(--linea);padding:26px 0 48px}
+  .foot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--niebla)}
+  .foot .mark2{font-family:var(--display);font-weight:800;color:var(--hueso);margin-right:auto}
+  .foot .mark2 span{color:var(--oro)}
+
+  @media (prefers-reduced-motion: reduce){.dot{animation:none}.btn{transition:none}*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+  <div class="bar">
+    <div class="wrap bar-in">
+      <span class="live"><span class="dot"></span>EN VIVO</span>
+      <span class="mark">Creative<span>Commerce</span></span>
+      <span class="bar-meta">PLANES & SERVICIOS · 2026</span>
+    </div>
+  </div>
+
+  <header class="head">
+    <div class="wrap">
+      <div class="eyebrow">Planes & Servicios</div>
+      <h1>Un plan para cada etapa de tu <em>marca en vivo</em>.</h1>
+      <p class="sub">Cobramos un retainer mensual <b>+ un porcentaje del GMV</b> que generamos. Estructura simple, incentivos alineados: solo crecemos cuando tú vendes.</p>
+
+      <div class="model">
+        <div class="m"><h4>Cómo cobramos</h4><p>Retainer mensual + % de GMV en escala. Sin sorpresas: lo que produces, lo ves.</p></div>
+        <div class="m"><h4>Qué cubre el fee</h4><p>Equipo dedicado, estudio, hosts, producción, software, reportería y soporte.</p></div>
+        <div class="m"><h4>Cómo empezamos</h4><p>Piloto inicial + modelo de punto de equilibrio antes de escalar.</p></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- TIERS -->
+  <section class="wrap">
+    <div class="tiers">
+
+      <div class="tier">
+        <div class="tname">Entrada</div>
+        <div class="tfor">Para marcas que quieren probar el canal con riesgo controlado.</div>
+        <div class="price">$4,997<small> /mes</small></div>
+        <div class="gmvline">+ 10% de GMV</div>
+        <ul>
+          <li><b>10 h/semana</b> de venta en vivo</li>
+          <li><b>30 videos UGC</b> al mes</li>
+          <li>Host rotativo (definimos tu mejor talento)</li>
+          <li>Gestión básica de tienda</li>
+          <li>Reporte semanal de resultados</li>
+        </ul>
+        <a class="cta-t" href="#contacto">Empezar con Entrada</a>
+      </div>
+
+      <div class="tier feat">
+        <span class="badge">MÁS ELEGIDO</span>
+        <div class="tname">Crecimiento</div>
+        <div class="tfor">Para marcas listas para escalar ventas en serio.</div>
+        <div class="price">$9,997<small> /mes</small></div>
+        <div class="gmvline">+ 8% de GMV</div>
+        <ul>
+          <li><b>20 h/semana</b> de venta en vivo</li>
+          <li><b>50 videos UGC</b> al mes</li>
+          <li>1 host dedicado</li>
+          <li>Gestión completa + salud y cumplimiento del Shop</li>
+          <li>Activación de red de afiliados</li>
+          <li>Reportes 2×/semana + revisión mensual</li>
+          <li><b>RUTA USA incluido</b> (entrada a EE.UU.)</li>
+        </ul>
+        <a class="cta-t" href="#contacto">Elegir Crecimiento</a>
+      </div>
+
+      <div class="tier">
+        <div class="tname">Dominio</div>
+        <div class="tfor">Para marcas que quieren dominar su categoría en EE.UU.</div>
+        <div class="price">$14,997<small> /mes</small></div>
+        <div class="gmvline">+ 6% de GMV</div>
+        <ul>
+          <li><b>40 h/semana</b> de venta en vivo</li>
+          <li><b>100 videos UGC</b> al mes</li>
+          <li>2 hosts dedicados</li>
+          <li>Todo incluido: tienda, afiliados, ads, RUTA USA</li>
+          <li>Estratega de cuenta dedicado</li>
+          <li>Panel en vivo + revisión semanal</li>
+        </ul>
+        <a class="cta-t" href="#contacto">Hablar de Dominio</a>
+      </div>
+
+    </div>
+    <p class="refnote">Precios de referencia en USD · alcance y tarifa ajustables por proyecto · contrato mínimo 3 meses</p>
+  </section>
+
+  <!-- GMV SCALE -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-eyebrow">Comisión por GMV</div>
+        <h2 class="sec-title">Mientras más vendes, menor el porcentaje.</h2>
+        <p class="sec-note">La comisión baja por tramos a medida que crece tu tienda. Te premiamos por escalar — no te castigamos por crecer.</p>
+      </div>
+      <div class="gmv-row">
+        <div class="gmv-card"><div class="pct">10%</div><div class="rng">GMV $0 – 50K</div></div>
+        <div class="gmv-card"><div class="pct">8%</div><div class="rng">$50K – 250K</div></div>
+        <div class="gmv-card"><div class="pct">6%</div><div class="rng">$250K – 1M</div></div>
+        <div class="gmv-card"><div class="pct">4%</div><div class="rng">+$1M</div></div>
+      </div>
+      <p class="aligned">Sin skin in the game no hay alineación. <b>Ganamos cuando tú ganas.</b></p>
+    </div>
+  </section>
+
+  <!-- LAUNCH door-opener -->
+  <section class="wrap">
+    <div class="launch">
+      <div>
+        <span class="tag">Lanzamiento · pago único</span>
+        <h3>¿Aún no listo para vender en vivo? Empieza por aquí.</h3>
+        <p>Te dejamos lista la operación en TikTok Shop EE.UU. — incluida la entrada legal al mercado para marcas colombianas. Sin permanencia. Cuando quieras, subes a un plan de venta en vivo.</p>
+      </div>
+      <div>
+        <div class="lprice">$3,500<small>PAGO ÚNICO · USD</small></div>
+        <ul>
+          <li>Registro completo de TikTok Shop</li>
+          <li>Setup de tienda + configuración de Ads Manager</li>
+          <li>Carga de listings (hasta 30 SKUs)</li>
+          <li>Auditoría inicial + estrategia de contenido</li>
+          <li><b>RUTA USA:</b> LLC, EIN, dirección y banco en EE.UU.*</li>
+        </ul>
+      </div>
+    </div>
+    <p class="refnote">*Montaje de entidad en EE.UU. se cotiza según estructura. Costos legales/estatales no incluidos.</p>
+  </section>
+
+  <!-- ADD-ONS + INCLUDED -->
+  <section class="sec">
+    <div class="wrap two">
+      <div class="panel">
+        <h3>Servicios à la carte</h3>
+        <div class="row"><span>Host slot adicional</span><span class="amt">desde $3,500/mes</span></div>
+        <div class="row"><span>Pack de UGC (50 videos)</span><span class="amt">desde $4,500</span></div>
+        <div class="row"><span>Gestión de Ads / paid media</span><span class="amt">desde $2,500/mes</span></div>
+        <div class="row"><span>Campaña de afiliados intensiva</span><span class="amt">cotización</span></div>
+        <div class="row"><span>Producción especial / evento en vivo</span><span class="amt">cotización</span></div>
+      </div>
+      <div class="panel">
+        <h3>Incluido en cada plan</h3>
+        <ul style="padding:0;margin:0">
+          <li class="inc">Equipo dedicado y estudio profesional con sets</li>
+          <li class="inc">Hosts hispanohablantes nativos</li>
+          <li class="inc">Reportería periódica + reunión de revisión</li>
+          <li class="inc">Coordinación por WhatsApp / Slack</li>
+          <li class="inc">Acceso a panel de resultados en vivo</li>
+          <li class="inc">Salud del Shop y manejo de apelaciones</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- TERMS -->
+  <section class="terms">
+    <div class="wrap terms-grid">
+      <span class="term"><b>Piloto</b> inicial antes de escalar</span>
+      <span class="term"><b>Modelo de equilibrio</b> en mes definido</span>
+      <span class="term"><b>Pago anticipado</b> · invoice mensual</span>
+      <span class="term">Contrato mínimo <b>3 meses</b></span>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="wrap" id="contacto">
+    <div class="cta">
+      <h2>Diseñemos tu plan.</h2>
+      <p>Una llamada de 20 minutos para definir tu alcance, tu tier y tu primer mes en vivo.</p>
+      <a class="btn" href="mailto:felipe@comerciocreativo.com?subject=Quiero%20mi%20plan%20Creative%20Commerce">Agenda tu llamada →</a>
+      <div class="contact"><b>Felipe Orta</b> · felipe@comerciocreativo.com · comerciocreativo.com</div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap foot">
+      <span class="mark2">Creative<span>Commerce</span></span>
+      <span>Laureles-Estadio, Medellín → EE.UU.</span>
+      <span>·</span>
+      <span>Documento confidencial · precios de referencia</span>
+    </div>
+  </footer>
+
+</body>
+</html>
